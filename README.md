@@ -40,7 +40,7 @@ I enjoy building production-ready applications that combine modern web technolog
   
 [![Gmail](https://img.shields.io/badge/Gmail-6D28D9?style=for-the-badge&logo=gmail&logoColor=white)](mailto:pratyakshashastri123@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-4C1D95?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/pratyaksha-shastri)
-[![Portfolio](https://img.shields.io/badge/Portfolio-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://pratyaksha37.github.io/Portfolio)
+[![Portfolio](https://img.shields.io/badge/Portfolio-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://ps-terminal-portfolio-61.vercel.app/)
 </div>
 
 ## remember neo
