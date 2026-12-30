@@ -61,10 +61,19 @@ text{font-family:@FONT@}
 .rc{animation:fall linear infinite}
 .ty{animation:type 1.5s steps(24) backwards}
 .gl{animation:glitch 6s infinite}
+.rv{animation:fade .45s ease .35s backwards}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 """
 for _k, _v in {"@FONT@": FONT, "@TXT@": TXT, "@ACC@": ACC, "@NUM@": NUM, "@DIM@": DIM, "@ACC2@": ACC2, "@EDGE@": EDGE}.items():
     CSS = CSS.replace(_k, _v)
+
+
+def reveal(svg):
+    """Keep the whole card hidden for a moment after it loads, then fade it in. README images load
+    in random order and take no height until loaded, so this hides the brief reshuffle on reload."""
+    svg = svg.replace("</defs>", '</defs>\n<g class="rv">', 1)
+    i = svg.rindex("</svg>")
+    return svg[:i] + "</g>\n" + svg[i:]
 
 
 def gap(svg, px=None):
@@ -76,7 +85,7 @@ def gap(svg, px=None):
         h = float(re.search(r' height="([\d.]+)"', tag).group(1))
         tag = re.sub(r' height="[\d.]+"', f' height="{h + px:g}"', tag, count=1)
         return re.sub(r'viewBox="([\d.-]+) ([\d.-]+) ([\d.]+) ([\d.]+)"', lambda v: f'viewBox="{v[1]} {v[2]} {v[3]} {float(v[4]) + px:g}"', tag, count=1)
-    return re.sub(r"<svg\b[^>]*>", fix, svg, count=1)
+    return reveal(re.sub(r"<svg\b[^>]*>", fix, svg, count=1))
 
 
 def esc(s):
@@ -752,7 +761,7 @@ def main():
         return
     (out / "card-skills.svg").write_text(gap(card_skills(cfg)))
     (out / "card-banner.svg").write_text(gap(card_banner(cfg)))
-    (out / "card-footer.svg").write_text(card_footer(cfg))
+    (out / "card-footer.svg").write_text(reveal(card_footer(cfg)))
     (out / "card-profile.svg").write_text(gap(card_profile(cfg, stats)))
     (out / "card-boxes.svg").write_text(gap(card_boxes(cfg, stats)))
     if a.all:
