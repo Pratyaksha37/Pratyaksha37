@@ -1,44 +1,8 @@
 {
-  "repos": 54,
-  "followers": 2,
-  "following": 3,
-  "stars": 0,
-  "contributions": 481,
-  "contributed_to": 72,
-  "commits_pct": "87%",
-  "prs_pct": "9%",
-  "langs": {
-    "Python": 9,
-    "TypeScript": 8,
-    "JavaScript": 7,
-    "CSS": 2,
-    "Jupyter Notebook": 1,
-    "HTML": 1,
-    "Verilog": 1
-  },
-  "log": [
-    {
-      "num": 337,
-      "title": "feat(eol): warn when a base image is end of life",
-      "repo": "OWASP/DockSec",
-      "date": "Dec 29, 2026"
-    },
-    {
-      "num": 9480,
-      "title": "fix: find OIDC users by the sub claim",
-      "repo": "mealie-recipes/mealie",
-      "date": "Dec 29, 2026"
-    },
-    {
-      "num": 5225,
-      "title": "feat: filter admin content pages by state",
-      "repo": "ONEARMY/community-platform",
-      "date": "Dec 26, 2026"
-    }
-  ],
-  "active_days": 69,
+  "merged_prs": 14,
+  "active_days": 68,
   "streak": 12,
-  "best_streak": 14,
+  "best_streak": 13,
   "pinned": [
     {
       "name": "Legal-Advisory-RAG-Agent",
@@ -71,5 +35,53 @@
       "desc": ""
     }
   ],
-  "merged_prs": 14
+  "repos": 54,
+  "followers": 2,
+  "following": 3,
+  "stars": 0,
+  "contributions": 473,
+  "contributed_to": 49,
+  "commits_pct": "91%",
+  "prs_pct": "9%",
+  "langs": {
+    "Python": 10,
+    "TypeScript": 8,
+    "JavaScript": 7,
+    "CSS": 2,
+    "HTML": 1,
+    "Verilog": 1,
+    "Jupyter Notebook": 1
+  },
+  "log": [
+    {
+      "num": 5225,
+      "title": "feat: filter admin content pages by state",
+      "repo": "ONEARMY/community-platform",
+      "date": "Dec 26, 2026"
+    },
+    {
+      "num": 337,
+      "title": "feat(eol): warn when a base image is end of life",
+      "repo": "OWASP/DockSec",
+      "date": "Dec 29, 2026"
+    },
+    {
+      "num": 283,
+      "title": "feat(examples): show ALLOW and BLOCK in the LangGraph example",
+      "repo": "aegisora-ai/aegisora",
+      "date": "Dec 22, 2026"
+    },
+    {
+      "num": 282,
+      "title": "feat(examples): add CrewAI agent governance example",
+      "repo": "aegisora-ai/aegisora",
+      "date": "Dec 22, 2026"
+    },
+    {
+      "num": 2804,
+      "title": "feat(playwright)!: Support downloads in `PlaywrightCrawler`",
+      "repo": "apify/crawlee-python",
+      "date": "Dec 22, 2026"
+    }
+  ]
 }
