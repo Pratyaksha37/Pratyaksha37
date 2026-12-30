@@ -1,0 +1,75 @@
+{
+  "repos": 54,
+  "followers": 2,
+  "following": 3,
+  "stars": 0,
+  "contributions": 481,
+  "contributed_to": 72,
+  "commits_pct": "87%",
+  "prs_pct": "9%",
+  "langs": {
+    "Python": 9,
+    "TypeScript": 8,
+    "JavaScript": 7,
+    "CSS": 2,
+    "Jupyter Notebook": 1,
+    "HTML": 1,
+    "Verilog": 1
+  },
+  "log": [
+    {
+      "num": 337,
+      "title": "feat(eol): warn when a base image is end of life",
+      "repo": "OWASP/DockSec",
+      "date": "Dec 29, 2026"
+    },
+    {
+      "num": 9480,
+      "title": "fix: find OIDC users by the sub claim",
+      "repo": "mealie-recipes/mealie",
+      "date": "Dec 29, 2026"
+    },
+    {
+      "num": 5225,
+      "title": "feat: filter admin content pages by state",
+      "repo": "ONEARMY/community-platform",
+      "date": "Dec 26, 2026"
+    }
+  ],
+  "active_days": 69,
+  "streak": 12,
+  "best_streak": 14,
+  "pinned": [
+    {
+      "name": "Legal-Advisory-RAG-Agent",
+      "lang": "Python",
+      "desc": ""
+    },
+    {
+      "name": "Spacecraft-Telemetry-Anomaly-Detection",
+      "lang": "Jupyter Notebook",
+      "desc": "Anomaly detection on NASA SMAP and MSL spacecraft telemetry."
+    },
+    {
+      "name": "contribution-buddy",
+      "lang": "Python",
+      "desc": ""
+    },
+    {
+      "name": "Inbox-Triage-Agent",
+      "lang": "Python",
+      "desc": ""
+    },
+    {
+      "name": "pethub",
+      "lang": "JavaScript",
+      "desc": ""
+    },
+    {
+      "name": "Small-Mistral-Architecture-Implementation",
+      "lang": "Python",
+      "desc": ""
+    }
+  ],
+  "merged_prs": 14
+}
