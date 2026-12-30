@@ -19,6 +19,8 @@ jobs:
         run: ls -la dist
       - name: Recolor to the Matrix palette
         run: sh scripts/matrix-recolor.sh dist/*dark*.svg
+      - name: Box it like the other cards
+        run: python3 scripts/termcard.py --frame-pacman dist/pacman-contribution-graph-dark.svg
       - name: Push to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
