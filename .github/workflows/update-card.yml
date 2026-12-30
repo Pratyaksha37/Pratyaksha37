@@ -1,0 +1,39 @@
+name: Update live stats
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Regenerate every card, not only the live stats"
+        type: boolean
+        default: false
+  push:
+    paths: ["termcard.config.json", "scripts/termcard.py", "scripts/icons.json"]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Render cards
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          EVENT: ${{ github.event_name }}
+          FULL: ${{ inputs.full }}
+        run: |
+          # scheduled runs and manual runs refresh only the live stats card;
+          # config or script changes (push) and "full" manual runs rebuild every card
+          ARGS="--live"
+          if [ "$EVENT" = "schedule" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ "$FULL" != "true" ]; }; then
+            ARGS="$ARGS --only stats"
+          fi
+          python scripts/termcard.py $ARGS
+      - name: Commit if changed
+        run: |
+          git config user.name "termcard[bot]"; git config user.email "termcard@users.noreply.github.com"
+          git add assets stats.json README.md
+          git diff --cached --quiet || (git commit -m "chore: refresh live stats" && git push)
