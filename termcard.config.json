@@ -1,0 +1,251 @@
+{
+  "login": "Pratyaksha37",
+  "handle": "pratyaksha@github",
+  "path": "~/pratyaksha",
+  "fields": [
+    [
+      "Name",
+      "Pratyaksha Shastri"
+    ],
+    [
+      "Role",
+      "AI/ML Engineer"
+    ],
+    [
+      "Host",
+      "Newton School of Technology"
+    ],
+    [
+      "Degree",
+      "B.Tech CS (Artificial Intelligence)"
+    ],
+    [
+      "Stack",
+      "Python, JavaScript, Java, C++"
+    ],
+    [
+      "Focus",
+      "Full Stack + AI/ML, production-ready"
+    ]
+  ],
+  "about": [
+    "I'm an AI Engineer & Full-Stack Developer who likes building things that sit right at the edge of \"does this actually work\" — agentic systems, RAG pipelines with guardrails, and full-stack products people can actually use.",
+    "When I'm not coding, I'm probably deep in a game I should've stopped playing three hours ago, hunting down a movie that nobody's heard of, or losing an afternoon to sketching / doodling something that'll never see daylight."
+  ],
+  "contact": [
+    {
+      "name": "GitHub",
+      "value": "github.com/Pratyaksha37",
+      "icon": "GitHub",
+      "url": "https://github.com/Pratyaksha37"
+    },
+    {
+      "name": "LinkedIn",
+      "value": "linkedin.com/in/pratyaksha-shastri",
+      "icon": "in",
+      "url": "https://linkedin.com/in/pratyaksha-shastri"
+    },
+    {
+      "name": "LeetCode",
+      "value": "leetcode.com/u/pratyaksha_003",
+      "icon": "LeetCode",
+      "url": "https://leetcode.com/u/pratyaksha_003"
+    },
+    {
+      "name": "Portfolio",
+      "value": "ps-terminal-portfolio-61.vercel.app",
+      "icon": "PS",
+      "url": "https://ps-terminal-portfolio-61.vercel.app/"
+    },
+    {
+      "name": "Email",
+      "value": "pratyakshashastri123@gmail.com",
+      "icon": "Gmail",
+      "url": "mailto:pratyakshashastri123@gmail.com"
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "C++",
+      "HTML",
+      "CSS"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "Tailwind"
+    ],
+    "backend": [
+      "Node.js",
+      "Express",
+      "FastAPI"
+    ],
+    "ai/genai": [
+      "LangGraph",
+      "LangChain",
+      "LangSmith",
+      "MCP",
+      "Google ADK",
+      "RAG",
+      "NLP",
+      "HuggingFace",
+      "PyTorch"
+    ],
+    "data": [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Prisma",
+      "NumPy",
+      "Pandas",
+      "Tableau"
+    ],
+    "cloud/devops": [
+      "AWS",
+      "Docker",
+      "Git",
+      "GitHub Actions"
+    ]
+  },
+  "motto": "Build. Break. Learn. Repeat.",
+  "projects": {
+    "Legal-Advisory-RAG-Agent": {
+      "status": "DEPLOYED",
+      "desc": "Hybrid retrieval (FAISS + BM25, RRF fusion), 4-layer guardrails, LangSmith tracing, 126 tests."
+    },
+    "contribution-buddy": {
+      "status": "ON PYPI",
+      "desc": "Multi-agent CLI (Google ADK) that guides beginners through their first open-source contribution."
+    },
+    "Inbox-Triage-Agent": {
+      "status": "BUILDING",
+      "desc": "Email triage agent with a sanitizer, approval queue and a red-team harness."
+    },
+    "Small-Mistral-Architecture-Implementation": {
+      "status": "TESTED",
+      "desc": "Plain-PyTorch Mistral (RoPE, GQA, sliding window, KV cache) checked against Hugging Face logits."
+    },
+    "Spacecraft-Telemetry-Anomaly-Detection": {
+      "status": "NOTEBOOK",
+      "desc": "Anomaly detection on NASA SMAP and MSL spacecraft telemetry."
+    }
+  },
+  "pipeline": {
+    "title": "Legal-Advisory-RAG-Agent",
+    "nodes": [
+      {
+        "t": "QUERY",
+        "l": [
+          "user question"
+        ]
+      },
+      {
+        "t": "HYBRID RETRIEVAL",
+        "l": [
+          "FAISS + BM25",
+          "RRF fusion"
+        ]
+      },
+      {
+        "t": "LLM",
+        "l": [
+          "Groq",
+          "Llama 3.3 70B"
+        ]
+      },
+      {
+        "t": "ANSWER",
+        "l": [
+          "final response"
+        ]
+      }
+    ],
+    "bars": [
+      "4-LAYER GUARDRAILS",
+      "LANGSMITH TRACING"
+    ],
+    "chips": [
+      "126 pytest tests",
+      "Docker on Railway"
+    ]
+  },
+  "now": [
+    [
+      "building",
+      [
+        "hw_portfolio",
+        "civiq",
+        "lapse"
+      ]
+    ],
+    [
+      "contributing",
+      [
+        "OWASP/DockSec",
+        "mealie",
+        "ONEARMY"
+      ]
+    ],
+    [
+      "learning",
+      [
+        "agentic systems",
+        "RAG with guardrails"
+      ]
+    ],
+    [
+      "playing",
+      "a game I should've stopped three hours ago"
+    ],
+    [
+      "watching",
+      "a movie nobody's heard of"
+    ]
+  ],
+  "radar": [
+    {
+      "axis": "AI / AGENTS",
+      "v": 85,
+      "ev": "Legal-Advisory-RAG-Agent, contribution-buddy, Inbox-Triage-Agent"
+    },
+    {
+      "axis": "ML / DATA",
+      "v": 70,
+      "ev": "Small-Mistral-Architecture-Implementation, Spacecraft-Telemetry-Anomaly-Detection"
+    },
+    {
+      "axis": "BACKEND / SYSTEM",
+      "v": 75,
+      "ev": "LeadDesk (Express, Supabase auth + RLS), Page-Pulse (timeouts, 13 tests), PetHub (JWT, RBAC, Prisma)"
+    },
+    {
+      "axis": "FRONTEND",
+      "v": 70,
+      "ev": "Restaurant-Business-Manager-AI (Next.js 15, Framer Motion), hw_portfolio, Portfolio"
+    },
+    {
+      "axis": "CLOUD / DEVOPS",
+      "v": 60,
+      "ev": "Legal RAG on Railway via multi-stage Docker, contribution-buddy sandboxed in locked-down Docker"
+    },
+    {
+      "axis": "SECURITY",
+      "v": 55,
+      "ev": "Inbox-Triage red-team harness, merged DockSec end-of-life warning PR, LeadDesk row-level security"
+    }
+  ],
+  "footer": {
+    "lead": "remember, Pratyaksha...",
+    "line": "there is no spoon. only clean code."
+  },
+  "project_exclude": [
+    "pethub"
+  ],
+  "max_projects": 5,
+  "title": "AI/ML ENGINEER"
+}
