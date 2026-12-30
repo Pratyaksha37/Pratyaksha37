@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FONT = "'JetBrains Mono','Fira Code','SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace"
 CW = 0.6  # monospace advance width, in em
+GAP = 6  # px of transparent space under each stacked card
 
 # Matrix palette
 BG1, BG2 = "#000000", "#021208"
@@ -64,6 +65,18 @@ text{font-family:@FONT@}
 """
 for _k, _v in {"@FONT@": FONT, "@TXT@": TXT, "@ACC@": ACC, "@NUM@": NUM, "@DIM@": DIM, "@ACC2@": ACC2, "@EDGE@": EDGE}.items():
     CSS = CSS.replace(_k, _v)
+
+
+def gap(svg, px=None):
+    """Add transparent space under a card so stacked README images get a small, even gap
+    (GitHub strips CSS from READMEs, so margins cannot be set there)."""
+    px = GAP if px is None else px
+    def fix(m):
+        tag = m.group(0)
+        h = float(re.search(r' height="([\d.]+)"', tag).group(1))
+        tag = re.sub(r' height="[\d.]+"', f' height="{h + px:g}"', tag, count=1)
+        return re.sub(r'viewBox="([\d.-]+) ([\d.-]+) ([\d.]+) ([\d.]+)"', lambda v: f'viewBox="{v[1]} {v[2]} {v[3]} {float(v[4]) + px:g}"', tag, count=1)
+    return re.sub(r"<svg\b[^>]*>", fix, svg, count=1)
 
 
 def esc(s):
@@ -172,6 +185,14 @@ def rain(x0, x1, H, seed=7, opacity=1.0, trail=(8, 16), density=0.85, step=15):
     return f'<g class="rn" opacity="{opacity}">{"".join(out)}</g>'
 
 
+def lights(x, cy, r=5.5, step=17):
+    """close / minimise / zoom buttons of a terminal window, starting at x (first centre)."""
+    return "".join(
+        f'<circle cx="{x + i * step:.1f}" cy="{cy}" r="{r}" fill="{c}"/>'
+        for i, c in enumerate(("#00ff41", "#00c933", "#008f2a"))
+    )
+
+
 def window(W, H, title, right_label, body, defs_extra="", underlay=""):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(title)}">
 <title>{esc(title)}</title>
@@ -186,8 +207,9 @@ def window(W, H, title, right_label, body, defs_extra="", underlay=""):
 <rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#glow)"/>
 {underlay}
 <rect width="{W}" height="40" fill="#000" fill-opacity=".72"/><line x1="0" y1="40" x2="{W}" y2="40" class="rule"/>
-<rect x="20" y="9" width="{tw(title, 11) + 24:.0f}" height="22" rx="6" fill="#00ff41" fill-opacity=".10"/>
-<text x="32" y="24" class="dim" fill-opacity="1">{esc(title)}</text>
+{lights(26, 20)}
+<rect x="76" y="9" width="{tw(title, 11) + 24:.0f}" height="22" rx="6" fill="#00ff41" fill-opacity=".10"/>
+<text x="88" y="24" class="dim" fill-opacity="1">{esc(title)}</text>
 <text x="{W - 24}" y="24" class="dim" text-anchor="end">{esc(right_label)}</text>
 {body}
 </g>
@@ -353,6 +375,7 @@ def card_footer(cfg):
 <g clip-path="url(#clip)"><rect width="{W}" height="{H}" fill="#000"/>{rain(0, W, H, seed=9, opacity=0.9, trail=(8, 14), density=0.9)}<rect width="{W}" height="{H}" fill="url(#top)"/><rect width="{W}" height="{H}" fill="url(#shade)"/>
 <text x="{W / 2}" y="76" text-anchor="middle" style="font-size:13px;letter-spacing:3px;fill:{DIM}">{esc(f["lead"].upper())}</text>
 <text x="{W / 2}" y="108" text-anchor="middle" filter="url(#glow)" style="font-size:22px;font-weight:700;fill:{ACC}">{esc(f["line"])}<tspan class="cur" fill="{ACC}"> _</tspan></text></g>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{EDGE}"/>
 </svg>
 """
 
@@ -591,8 +614,9 @@ def card_boxes(cfg, stats):
             f'<g clip-path="url(#c{n})"><rect x="{bx}" y="0" width="{bw}" height="{H}" fill="url(#bg)"/>'
             f'{rain(bx, bx + bw, H, seed=70 + n, opacity=0.3, density=0.8)}'
             f'<rect x="{bx}" width="{bw}" height="38" fill="#000" fill-opacity=".72"/><line x1="{bx}" y1="38" x2="{bx + bw}" y2="38" class="rule"/>'
-            f'<rect x="{bx + 16}" y="8" width="{tw(title, 11) + 24:.0f}" height="22" rx="6" fill="#00ff41" fill-opacity=".10"/>'
-            f'<text x="{bx + 28}" y="23" class="dim" fill-opacity="1">{esc(title)}</text>'
+            f'{lights(bx + 24, 19)}'
+            f'<rect x="{bx + 72}" y="8" width="{tw(title, 11) + 24:.0f}" height="22" rx="6" fill="#00ff41" fill-opacity=".10"/>'
+            f'<text x="{bx + 84}" y="23" class="dim" fill-opacity="1">{esc(title)}</text>'
             f'<text x="{bx + bw - 20}" y="23" class="dim" text-anchor="end">{esc(label)}</text>'
             f'<rect x="{bx}" y="38" width="{bw}" height="{H - 38}" fill="#000" fill-opacity=".45"/></g>'
             f'<rect x="{bx + .5}" y=".5" width="{bw - 1}" height="{H - 1}" rx="14" fill="none" stroke="{EDGE}"/>'
@@ -616,6 +640,40 @@ def card_boxes(cfg, stats):
 </svg>
 """
 
+
+def frame_pacman(src, stats):
+    """Wrap a pacman-contribution-graph SVG in a terminal window like the other cards.
+
+    Drops the month labels and the full-size black background, crops the canvas to the grid
+    (removing the empty strips above and below), and nests the graph, animations intact, in a window.
+    """
+    s = Path(src).read_text()
+    s = re.sub(r"<text\b[^>]*>[^<]*</text>", "", s)  # month labels
+    s = re.sub(r'<rect width="100%" height="100%"[^>]*/>', "", s, count=1)  # black backdrop
+    xs, ys = [], []
+    for attrs in re.findall(r"<rect\b([^>]*)>", s):
+        d = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
+        if "x" in d and "y" in d:
+            x, y = float(d["x"]), float(d["y"])
+            xs += [x, x + float(d.get("width", 0))]
+            ys += [y, y + float(d.get("height", 0))]
+    m = 4
+    vx, vy, vw, vh = min(xs) - m, min(ys) - m, max(xs) - min(xs) + 2 * m, max(ys) - min(ys) + 2 * m
+    inner = re.sub(r"^\s*<svg\b[^>]*>", "", s, count=1)
+    inner = re.sub(r"</svg>\s*$", "", inner)
+
+    W, X0 = 920, 28
+    gx, gw = X0, W - 2 * X0
+    gh = gw * vh / vw
+    gy = 96
+    body = [prompt(X0, 72, "./pacman --eat contributions.log")]
+    body.append(f'<rect x="{gx - 10}" y="{gy - 10}" width="{gw + 20}" height="{gh + 20:.1f}" rx="8" fill="#000" fill-opacity=".62"/>')
+    body.append(f'<svg x="{gx}" y="{gy}" width="{gw}" height="{gh:.1f}" viewBox="{vx:g} {vy:g} {vw:g} {vh:g}" preserveAspectRatio="xMidYMid meet">{inner}</svg>')
+    ly = gy + gh + 36
+    body.append(f'<text x="{X0}" y="{ly:.1f}" class="dim">{esc(stats["contributions"])} contributions in the last year</text>')
+    body.append(f'<text x="{W - X0}" y="{ly:.1f}" class="dim" text-anchor="end">redrawn every 12h</text>')
+    H = int(ly + 22)
+    Path(src).write_text(gap(window(W, H, "contributions.log", "pac-man", "\n".join(body), underlay=rain(0, W, H, seed=27, opacity=0.18, density=0.7))))
 
 
 # ----------------------------------------------------------------------------
@@ -670,10 +728,15 @@ def main():
     ap.add_argument("--all", action="store_true", help="also write the optional SVG cards (projects, log, pipeline, now, langs, radar)")
     ap.add_argument("--live", action="store_true", help="fetch real stats (needs GH_TOKEN)")
     ap.add_argument("--out", default=str(ROOT / "assets"))
+    ap.add_argument("--frame-pacman", metavar="SVG", help="box a pacman-contribution-graph SVG in place, then exit")
     a = ap.parse_args()
 
     cfg = json.loads((ROOT / "termcard.config.json").read_text())
     stats = json.loads((ROOT / "stats.json").read_text())
+    if a.frame_pacman:
+        frame_pacman(a.frame_pacman, stats)
+        print("framed", a.frame_pacman)
+        return
     if a.live:
         token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
         if not token:
@@ -684,21 +747,21 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if a.only == "stats":
-        (out / "card-boxes.svg").write_text(card_boxes(cfg, stats))
+        (out / "card-boxes.svg").write_text(gap(card_boxes(cfg, stats)))
         print("refreshed live stats card only")
         return
-    (out / "card-skills.svg").write_text(card_skills(cfg))
-    (out / "card-banner.svg").write_text(card_banner(cfg))
+    (out / "card-skills.svg").write_text(gap(card_skills(cfg)))
+    (out / "card-banner.svg").write_text(gap(card_banner(cfg)))
     (out / "card-footer.svg").write_text(card_footer(cfg))
-    (out / "card-profile.svg").write_text(card_profile(cfg, stats))
-    (out / "card-boxes.svg").write_text(card_boxes(cfg, stats))
+    (out / "card-profile.svg").write_text(gap(card_profile(cfg, stats)))
+    (out / "card-boxes.svg").write_text(gap(card_boxes(cfg, stats)))
     if a.all:
-        (out / "card-projects.svg").write_text(card_projects(cfg, stats))
-        (out / "card-log.svg").write_text(card_log(cfg, stats))
-        (out / "card-pipeline.svg").write_text(card_pipeline(cfg))
-        (out / "card-now.svg").write_text(card_now(cfg))
-        (out / "card-langs.svg").write_text(card_langs(stats))
-        (out / "card-radar.svg").write_text(card_radar(cfg))
+        (out / "card-projects.svg").write_text(gap(card_projects(cfg, stats)))
+        (out / "card-log.svg").write_text(gap(card_log(cfg, stats)))
+        (out / "card-pipeline.svg").write_text(gap(card_pipeline(cfg)))
+        (out / "card-now.svg").write_text(gap(card_now(cfg)))
+        (out / "card-langs.svg").write_text(gap(card_langs(stats)))
+        (out / "card-radar.svg").write_text(gap(card_radar(cfg)))
     update_readme(ROOT / "README.md", {"PROFILE": text_profile(cfg), "CONTACT_STATS": text_contact_stats(cfg, stats), "PRS": text_prs(stats)})
     print("wrote cards to", out, "and refreshed README text blocks")
 
